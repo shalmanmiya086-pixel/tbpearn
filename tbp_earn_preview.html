@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b14">
+<title>TBP Earn</title>
+<style>
+:root{--bg:#071b14;--panel:#10291f;--panel2:#153629;--green:#31d68b;--muted:#a8c2b5;--white:#f3fff8;--line:#28513e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#06150f,#0b2419 55%,#071b14);color:var(--white);font:15px Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:.3px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#39e69a,#08784a);display:grid;place-items:center;color:#062015;font-weight:900}.tag{color:var(--muted);font-size:11px;letter-spacing:1.7px;margin-top:3px}.top button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:11px;padding:10px 14px}
+.hero{background:linear-gradient(115deg,#123b2a,#0d2a1e);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;box-shadow:0 18px 50px #0003}
+h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}h1 span{color:var(--green)}p{color:var(--muted);line-height:1.6;margin:8px 0 18px}.primary{background:var(--green);color:#062015;border:0;border-radius:12px;padding:12px 18px;font-weight:800}.hero-art{min-height:155px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#3ee99a55,transparent 58%),#0a2419;display:grid;place-items:center;font-size:64px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px}.section-title h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:#0e281e;border:1px solid var(--line);border-radius:16px;padding:18px}.metric{font-size:25px;font-weight:800;margin:9px 0 3px}.icon{font-size:22px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:13px}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task strong{display:block;margin-bottom:5px}.pill{font-size:11px;color:#8df2bd;background:#17432f;padding:5px 8px;border-radius:30px;white-space:nowrap}
+input{width:100%;padding:12px;background:#081b13;border:1px solid var(--line);border-radius:10px;color:white;margin:7px 0 12px;outline:none}label{font-size:12px;color:var(--muted)}.form-actions{display:flex;gap:9px;flex-wrap:wrap}.notice{font-size:12px;color:#f2d99b;background:#3a3018;border:1px solid #6d5927;padding:12px;border-radius:12px;line-height:1.5;margin-top:15px}
+footer{text-align:center;color:#789889;font-size:12px;padding:25px 0 10px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:22px}.hero-art{min-height:100px;font-size:48px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.wrap{padding:14px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">TBP</div><div>TBP Earn<div class="tag">WATCH • EARN • WITHDRAW</div></div></div>
+  <button id="langBtn" type="button">বাংলা</button>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="pill" id="welcomePill">YOUR REWARD PLATFORM</div>
+    <h1 id="headline">Earn smarter with <span>TBP Earn</span></h1>
+    <p id="intro">A simple place to view eligible tasks, track rewards and manage your account. This is a preview version.</p>
+    <button class="primary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})" id="getStarted">Get started</button>
+  </div>
+  <div class="hero-art">✦</div>
+</section>
+
+<div class="section-title"><h2 id="overviewTitle">Dashboard preview</h2><span class="muted" id="demoLabel">DEMO DATA</span></div>
+<section class="grid">
+  <div class="card"><div class="icon">💰</div><div class="muted" id="balanceLabel">Wallet balance</div><div class="metric">৳0.00</div><div class="muted" id="balanceSub">No real funds in preview</div></div>
+  <div class="card"><div class="icon">🎬</div><div class="muted" id="taskLabel">Available tasks</div><div class="metric">0</div><div class="muted" id="taskSub">Tasks appear after approval</div></div>
+  <div class="card"><div class="icon">↗</div><div class="muted" id="withdrawLabel">Withdrawals</div><div class="metric">৳0.00</div><div class="muted" id="withdrawSub">No payments processed</div></div>
+</section>
+
+<section class="two">
+  <div class="card">
+    <div class="section-title" style="margin:0 0 8px"><h2 id="tasksTitle">How it works</h2><span class="pill" id="previewPill">PREVIEW</span></div>
+    <div class="task"><div><strong id="step1">1. Create an account</strong><span class="muted" id="step1sub">Register securely when account service is connected.</span></div><span>👤</span></div>
+    <div class="task"><div><strong id="step2">2. Complete approved tasks</strong><span class="muted" id="step2sub">Only genuine advertiser-approved tasks will be listed.</span></div><span>▶️</span></div>
+    <div class="task"><div><strong id="step3">3. Track eligible rewards</strong><span class="muted" id="step3sub">Rewards are credited after valid verification.</span></div><span>⭐</span></div>
+    <div class="task"><div><strong id="step4">4. Request a payout</strong><span class="muted" id="step4sub">Payouts require verified funds and admin review.</span></div><span>🏦</span></div>
+  </div>
+  <div class="card" id="account">
+    <h2 id="accountTitle" style="font-size:19px;margin:0 0 15px">Account access preview</h2>
+    <label id="emailLabel" for="email">Email or phone</label>
+    <input id="email" placeholder="Enter email or phone" autocomplete="username">
+    <label id="passLabel" for="password">Password</label>
+    <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+    <div class="form-actions"><button class="primary" id="loginBtn" type="button">Login preview</button><button class="btn" id="registerBtn" type="button">Register preview</button></div>
+    <div class="notice" id="notice">Demo only: login, registration, wallet, ads and withdrawals are not connected. Do not enter a real password or payment details.</div>
+  </div>
+</section>
+<footer>© 2026 TBP Earn · <span id="footerText">A preview prototype. Real rewards depend on approved advertising revenue.</span></footer>
+</div>
+<script>
+const translations={
+en:{welcome:"YOUR REWARD PLATFORM",headline:'Earn smarter with <span>TBP Earn</span>',intro:"A simple place to view eligible tasks, track rewards and manage your account. This is a preview version.",start:"Get started",overview:"Dashboard preview",demo:"DEMO DATA",balance:"Wallet balance",balanceSub:"No real funds in preview",task:"Available tasks",taskSub:"Tasks appear after approval",withdraw:"Withdrawals",withdrawSub:"No payments processed",tasks:"How it works",preview:"PREVIEW",s1:"1. Create an account",s1s:"Register securely when account service is connected.",s2:"2. Complete approved tasks",s2s:"Only genuine advertiser-approved tasks will be listed.",s3:"3. Track eligible rewards",s3s:"Rewards are credited after valid verification.",s4:"4. Request a payout",s4s:"Payouts require verified funds and admin review.",account:"Account access preview",email:"Email or phone",pass:"Password",login:"Login preview",register:"Register preview",notice:"Demo only: login, registration, wallet, ads and withdrawals are not connected. Do not enter a real password or payment details.",footer:"A preview prototype. Real rewards depend on approved advertising revenue.",lang:"বাংলা"},
+bn:{welcome:"আপনার রিওয়ার্ড প্ল্যাটফর্ম",headline:'আরও স্মার্টভাবে আয় করুন <span>TBP Earn</span>-এ',intro:"অনুমোদিত কাজ দেখা, রিওয়ার্ড হিসাব রাখা এবং অ্যাকাউন্ট ব্যবস্থাপনার একটি সহজ জায়গা। এটি প্রিভিউ সংস্করণ।",start:"শুরু করুন",overview:"ড্যাশবোর্ড প্রিভিউ",demo:"ডেমো তথ্য",balance:"ওয়ালেট ব্যালেন্স",balanceSub:"প্রিভিউতে কোনো আসল টাকা নেই",task:"উপলব্ধ কাজ",taskSub:"অনুমোদনের পর কাজ দেখানো হবে",withdraw:"উত্তোলন",withdrawSub:"কোনো পেমেন্ট করা হয়নি",tasks:"যেভাবে কাজ করবে",preview:"প্রিভিউ",s1:"১. অ্যাকাউন্ট খুলুন",s1s:"অ্যাকাউন্ট ব্যবস্থা যুক্ত হলে নিরাপদে নিবন্ধন করুন।",s2:"২. অনুমোদিত কাজ সম্পন্ন করুন",s2s:"শুধু বিজ্ঞাপনদাতার অনুমোদিত প্রকৃত কাজ দেখানো হবে।",s3:"৩. রিওয়ার্ডের হিসাব দেখুন",s3s:"যাচাই সম্পন্ন হলে প্রাপ্য রিওয়ার্ড যোগ হবে।",s4:"৪. টাকা উত্তোলনের অনুরোধ দিন",s4s:"যাচাইকৃত আয় ও অ্যাডমিন অনুমোদন প্রয়োজন।",account:"অ্যাকাউন্ট ব্যবস্থার প্রিভিউ",email:"ইমেইল অথবা ফোন",pass:"পাসওয়ার্ড",login:"লগইন প্রিভিউ",register:"রেজিস্ট্রেশন প্রিভিউ",notice:"শুধু ডেমো: লগইন, রেজিস্ট্রেশন, ওয়ালেট, বিজ্ঞাপন ও টাকা উত্তোলন এখনো যুক্ত হয়নি। আসল পাসওয়ার্ড বা পেমেন্টের তথ্য দেবেন না।",footer:"প্রিভিউ নমুনা। প্রকৃত রিওয়ার্ড অনুমোদিত বিজ্ঞাপনের আয়ের ওপর নির্ভর করবে।",lang:"English"}
+};
+let current="en";
+document.getElementById("langBtn").addEventListener("click",()=>{
+ current=current==="en"?"bn":"en";const t=translations[current];
+ const ids={welcomePill:"welcome",headline:"headline",intro:"intro",getStarted:"start",overviewTitle:"overview",demoLabel:"demo",balanceLabel:"balance",balanceSub:"balanceSub",taskLabel:"task",taskSub:"taskSub",withdrawLabel:"withdraw",withdrawSub:"withdrawSub",tasksTitle:"tasks",previewPill:"preview",step1:"s1",step1sub:"s1s",step2:"s2",step2sub:"s2s",step3:"s3",step3sub:"s3s",step4:"s4",step4sub:"s4s",accountTitle:"account",emailLabel:"email",passLabel:"pass",loginBtn:"login",registerBtn:"register",notice:"notice",footerText:"footer",langBtn:"lang"};
+ for(const [id,key] of Object.entries(ids))document.getElementById(id).innerHTML=t[key];
+ document.documentElement.lang=current;
+});
+function previewMessage(){alert(current==="bn"?"এটি শুধু ডিজাইন প্রিভিউ। বাস্তব অ্যাকাউন্ট চালু করতে নিরাপদ সার্ভার ও ডেটাবেস লাগবে।":"This is a design preview only. A secure server and database are needed for real accounts.");}
+document.getElementById("loginBtn").onclick=previewMessage;
+document.getElementById("registerBtn").onclick=previewMessage;
+</script>
+</body>
+</html>
