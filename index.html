@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -134,6 +135,16 @@ label { font-size:12px;color:var(--muted); }
   grid-template-columns:repeat(2,1fr);
   gap:12px;
 }
+.profile-card {
+  background:#153629;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  margin:15px 0;
+  overflow-wrap:anywhere;
+}
+.profile-card p { margin:9px 0; }
+.profile-label { color:var(--green);font-weight:bold; }
 footer {
   text-align:center;color:#789889;
   font-size:12px;padding:25px 0 10px;
@@ -196,7 +207,6 @@ footer {
 </section>
 
 <section class="two">
-
   <div class="card">
     <div class="section-title" style="margin:0 0 8px">
       <h2>How It Works</h2>
@@ -208,19 +218,16 @@ footer {
       <span class="muted">Register securely.</span></div>
       <span>👤</span>
     </div>
-
     <div class="task">
       <div><strong>2. Complete approved tasks</strong>
       <span class="muted">Only approved tasks.</span></div>
       <span>▶️</span>
     </div>
-
     <div class="task">
       <div><strong>3. Track rewards</strong>
       <span class="muted">Verified rewards only.</span></div>
       <span>⭐</span>
     </div>
-
     <div class="task">
       <div><strong>4. Request a payout</strong>
       <span class="muted">Admin review required.</span></div>
@@ -244,12 +251,8 @@ footer {
       autocomplete="current-password">
 
     <div class="form-actions">
-      <button class="primary" id="loginBtn" type="button">
-        Login
-      </button>
-      <button class="btn" id="registerBtn" type="button">
-        Register
-      </button>
+      <button class="primary" id="loginBtn" type="button">Login</button>
+      <button class="btn" id="registerBtn" type="button">Register</button>
     </div>
 
     <div id="authStatus" class="muted" aria-live="polite">
@@ -261,7 +264,6 @@ footer {
       Never share your password with anyone.
     </div>
   </div>
-
 </section>
 
 <div class="card" style="text-align:center;margin-top:15px">
@@ -277,8 +279,20 @@ footer {
 <!-- USER DASHBOARD -->
 <section id="userDashboard" hidden>
   <h2>👋 Welcome to TBP Earn</h2>
-  <p id="profileName">Loading profile...</p>
-  <p class="muted" id="profileEmail"></p>
+
+  <div class="profile-card">
+    <p><span class="profile-label">👤 Name:</span>
+      <span id="profileName">Loading...</span>
+    </p>
+
+    <p><span class="profile-label">📧 Email:</span>
+      <span id="profileEmail"></span>
+    </p>
+
+    <p><span class="profile-label">🆔 User ID:</span>
+      <span id="profileUserId"></span>
+    </p>
+  </div>
 
   <div class="dashboard-grid">
     <div class="card">
@@ -306,9 +320,7 @@ footer {
   </div>
 
   <button id="dashboardLogout" class="primary"
-    style="margin-top:18px">
-    Logout
-  </button>
+    style="margin-top:18px">Logout</button>
 </section>
 
 </div>
@@ -360,9 +372,7 @@ loginBtn.addEventListener("click", async () => {
       email,
       password
     });
-
     if (error) throw error;
-
   } catch (error) {
     showStatus("Login সমস্যা: " + error.message);
   } finally {
@@ -393,7 +403,10 @@ registerBtn.addEventListener("click", async () => {
       password,
       options: {
         emailRedirectTo:
-          window.location.origin + window.location.pathname
+          window.location.origin + window.location.pathname,
+        data: {
+          display_name: email.split("@")[0]
+        }
       }
     });
 
@@ -404,7 +417,6 @@ registerBtn.addEventListener("click", async () => {
         "Registration হয়েছে। Email খুলে Confirmation Link-এ চাপ দিন।"
       );
     }
-
   } catch (error) {
     showStatus("Registration সমস্যা: " + error.message);
   } finally {
@@ -412,10 +424,9 @@ registerBtn.addEventListener("click", async () => {
   }
 });
 
-// Dashboard দেখানো বা Homepage ফিরিয়ে আনা
+// Dashboard show/hide and profile details
 async function updateDashboard(session) {
   const isLoggedIn = !!session;
-
   const pageSections = document.querySelector(".wrap").children;
 
   for (const item of pageSections) {
@@ -428,26 +439,32 @@ async function updateDashboard(session) {
 
   if (!session) return;
 
-  document.getElementById("profileName").textContent =
-    "Loading profile...";
+  const user = session.user;
 
   document.getElementById("profileEmail").textContent =
-    session.user.email || "";
+    user.email || "";
+
+  document.getElementById("profileUserId").textContent =
+    user.id;
+
+  document.getElementById("profileName").textContent =
+    user.user_metadata?.display_name ||
+    user.email?.split("@")[0] ||
+    "User";
 
   const { data, error } = await db
     .from("profiles")
     .select("display_name")
-    .eq("id", session.user.id)
+    .eq("id", user.id)
     .maybeSingle();
 
-  // Profile না পাওয়া গেলে Email দেখাবে
-  document.getElementById("profileName").textContent =
-    error
-      ? (session.user.email || "User")
-      : (data?.display_name || session.user.email || "User");
+  if (!error && data?.display_name) {
+    document.getElementById("profileName").textContent =
+      data.display_name;
+  }
 }
 
-// Auth state listener: একবারই ব্যবহার করা হচ্ছে
+// Auth state listener
 db.auth.onAuthStateChange((event, session) => {
   updateDashboard(session);
 });
@@ -461,8 +478,7 @@ document.getElementById("dashboardLogout")
       alert("Logout সমস্যা: " + error.message);
     }
   });
-
 </script>
 
 </body>
-  </html>
+</html>
