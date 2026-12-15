@@ -26,6 +26,7 @@ body {
 }
 button,input { font:inherit; }
 button { cursor:pointer; }
+button:disabled { opacity:.5;cursor:not-allowed; }
 .wrap { max-width:1100px;margin:auto;padding:18px; }
 .top {
   display:flex;align-items:center;
@@ -145,6 +146,37 @@ label { font-size:12px;color:var(--muted); }
 }
 .profile-card p { margin:9px 0; }
 .profile-label { color:var(--green);font-weight:bold; }
+
+#adminPanel {
+  border:1px solid #31d68b;
+  background:#10291f;
+  border-radius:16px;
+  padding:18px;
+  margin:18px 0;
+}
+.admin-title { color:var(--green); }
+.admin-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+.admin-item {
+  background:#153629;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+}
+.admin-item strong {
+  display:block;
+  margin-bottom:7px;
+}
+.admin-note {
+  color:#f2d99b;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:14px;
+}
 footer {
   text-align:center;color:#789889;
   font-size:12px;padding:25px 0 10px;
@@ -152,7 +184,9 @@ footer {
 @media(max-width:700px) {
   .hero { grid-template-columns:1fr;padding:22px; }
   .hero-art { min-height:100px;font-size:48px; }
-  .grid,.two,.dashboard-grid { grid-template-columns:1fr; }
+  .grid,.two,.dashboard-grid,.admin-grid {
+    grid-template-columns:1fr;
+  }
   .wrap { padding:14px; }
 }
 </style>
@@ -176,7 +210,8 @@ footer {
     <div class="pill">YOUR REWARD PLATFORM</div>
     <h1>Welcome to <span>TBP Earn</span></h1>
     <p>একটি সহজ ও নিরাপদ রিওয়ার্ড প্ল্যাটফর্ম।</p>
-    <button class="primary" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">
+    <button class="primary"
+      onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">
       Get Started
     </button>
   </div>
@@ -284,15 +319,44 @@ footer {
     <p><span class="profile-label">👤 Name:</span>
       <span id="profileName">Loading...</span>
     </p>
-
     <p><span class="profile-label">📧 Email:</span>
       <span id="profileEmail"></span>
     </p>
-
     <p><span class="profile-label">🆔 User ID:</span>
       <span id="profileUserId"></span>
     </p>
   </div>
+
+  <!-- ADMIN PANEL: hidden until Supabase confirms admin role -->
+  <section id="adminPanel" hidden>
+    <h2 class="admin-title">🛡️ TBP Admin Panel</h2>
+    <span class="pill">ADMIN ACCESS VERIFIED</span>
+    <p>Welcome, Admin!</p>
+
+    <div class="admin-grid">
+      <div class="admin-item">
+        <strong>👥 User Management</strong>
+        <span class="muted">Coming Soon</span>
+      </div>
+      <div class="admin-item">
+        <strong>🎬 Task Management</strong>
+        <span class="muted">Coming Soon</span>
+      </div>
+      <div class="admin-item">
+        <strong>💰 Reward Management</strong>
+        <span class="muted">Coming Soon</span>
+      </div>
+      <div class="admin-item">
+        <strong>🏦 Withdraw Requests</strong>
+        <span class="muted">Coming Soon</span>
+      </div>
+    </div>
+
+    <p class="admin-note">
+      Admin panel preview only. Payment, wallet and task controls
+      are not active yet.
+    </p>
+  </section>
 
   <div class="dashboard-grid">
     <div class="card">
@@ -345,6 +409,7 @@ const statusBox = document.getElementById("authStatus");
 const loginBtn = document.getElementById("loginBtn");
 const registerBtn = document.getElementById("registerBtn");
 const dashboard = document.getElementById("userDashboard");
+const adminPanel = document.getElementById("adminPanel");
 
 function showStatus(message) {
   statusBox.textContent = message;
@@ -355,6 +420,7 @@ function setLoading(loading) {
   registerBtn.disabled = loading;
 }
 
+// LOGIN
 loginBtn.addEventListener("click", async () => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
@@ -372,6 +438,7 @@ loginBtn.addEventListener("click", async () => {
       email,
       password
     });
+
     if (error) throw error;
   } catch (error) {
     showStatus("Login সমস্যা: " + error.message);
@@ -380,6 +447,7 @@ loginBtn.addEventListener("click", async () => {
   }
 });
 
+// REGISTER
 registerBtn.addEventListener("click", async () => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
@@ -424,7 +492,7 @@ registerBtn.addEventListener("click", async () => {
   }
 });
 
-// Dashboard show/hide and profile details
+// SHOW USER DASHBOARD AND VERIFY ADMIN
 async function updateDashboard(session) {
   const isLoggedIn = !!session;
   const pageSections = document.querySelector(".wrap").children;
@@ -436,6 +504,7 @@ async function updateDashboard(session) {
   }
 
   dashboard.hidden = !isLoggedIn;
+  adminPanel.hidden = true;
 
   if (!session) return;
 
@@ -452,24 +521,43 @@ async function updateDashboard(session) {
     user.email?.split("@")[0] ||
     "User";
 
-  const { data, error } = await db
+  // Load profile name
+  const { data: profile, error: profileError } = await db
     .from("profiles")
     .select("display_name")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!error && data?.display_name) {
+  if (!profileError && profile?.display_name) {
     document.getElementById("profileName").textContent =
-      data.display_name;
+      profile.display_name;
   }
+
+  // Verify admin using Supabase RLS-protected table
+  const { data: admin, error: adminError } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (adminError) {
+    console.error("Admin verification error:", adminError.message);
+    adminPanel.hidden = true;
+    return;
+  }
+
+  adminPanel.hidden = !admin;
 }
 
-// Auth state listener
+// AUTH STATE LISTENER
+// Run dashboard work outside the auth callback.
 db.auth.onAuthStateChange((event, session) => {
-  updateDashboard(session);
+  setTimeout(() => {
+    updateDashboard(session);
+  }, 0);
 });
 
-// Dashboard Logout
+// LOGOUT
 document.getElementById("dashboardLogout")
   .addEventListener("click", async () => {
     const { error } = await db.auth.signOut();
